@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import TagList from '../components/TagList.astro';
+import profile from '../data/profile.json';
+import { getFeaturedItems, sortByDateDesc } from '../lib/content';
+
+const projects = await getCollection('projects');
+const research = await getCollection('research');
+const posts = await getCollection('posts');
+const featuredProjects = getFeaturedItems(projects, 3);
+const featuredResearch = getFeaturedItems(research, 3);
+const latestPosts = sortByDateDesc(posts).slice(0, 3);
+---
+<BaseLayout title="hubeen.kr" description={profile.summary}>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Security · Research · Portfolio</p>
+      <h1>{profile.headline}</h1>
+      <p>{profile.summary} 오래된 템플릿 대신 프로젝트, 리서치, 글을 한 곳에서 관리하는 개인 아카이브입니다.</p>
+      <div class="cta-row">
+        <a class="button" href="/research/">리서치 보기</a>
+        <a class="button secondary" href="/projects/">프로젝트 보기</a>
+      </div>
+    </div>
+    <aside class="terminal-card" aria-label="프로필 요약">
+      <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span></div>
+      <code>$ whoami
+{profile.name} / @{profile.handle}
+
+$ focus --list
+{profile.focus.map((item) => `- ${item}`).join('\n')}
+
+$ status
+available for research notes, security projects, and practical engineering.</code>
+    </aside>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured projects</p>
+        <h2>증명 가능한 결과물</h2>
+      </div>
+      <a class="button secondary" href="/projects/">전체 보기</a>
+    </div>
+    <div class="grid">
+      {featuredProjects.map((project) => (
+        <ContentCard href={`/projects/${project.id}/`} title={project.data.title} description={project.data.description} date={project.data.publishedAt} tags={project.data.stack} meta={project.data.role} />
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Security lab</p>
+        <h2>보안 리서치 기록</h2>
+      </div>
+      <a class="button secondary" href="/research/">리서치 보기</a>
+    </div>
+    <div class="grid">
+      {featuredResearch.map((item) => (
+        <ContentCard href={`/research/${item.id}/`} title={item.data.title} description={item.data.description} date={item.data.publishedAt} tags={item.data.tags} meta={item.data.area} />
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Content operations</p>
+        <h2>관리하기 쉬운 구조</h2>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="panel">
+        <h3>Git 기반 CMS</h3>
+        <p>관리자는 `/admin`에서 프로젝트, 리서치, 글, 경력 데이터를 수정하고 변경 사항은 GitHub 저장소에 기록됩니다.</p>
+      </div>
+      <div class="panel">
+        <h3>기존 글 아카이브</h3>
+        <p>RSS/공개 웹 크롤링으로 이전 블로그 글을 Markdown으로 변환해 검색 가능한 아카이브로 유지합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest archive</p>
+        <h2>최근 이관 글</h2>
+      </div>
+      <a class="button secondary" href="/archive/">아카이브 보기</a>
+    </div>
+    <div class="grid">
+      {latestPosts.map((post) => (
+        <ContentCard href={`/archive/${post.id}/`} title={post.data.title} description={post.data.description} date={post.data.publishedAt} tags={post.data.tags} />
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Focus map</p>
+        <h2>다루는 분야</h2>
+      </div>
+    </div>
+    <TagList items={profile.focus} />
+  </section>
+</BaseLayout>

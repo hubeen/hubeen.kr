@@ -1,0 +1,106 @@
+backend:
+  name: github
+  repo: hubeen/hubeen.kr
+  branch: main
+  base_url: https://cms-auth.hubeen.kr
+
+site_url: https://hubeen.kr
+display_url: https://hubeen.kr
+locale: ko
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: profile
+    label: 프로필
+    files:
+      - name: profile
+        label: 기본 프로필
+        file: src/data/profile.json
+        fields:
+          - { label: 이름, name: name, widget: string }
+          - { label: 핸들, name: handle, widget: string }
+          - { label: 헤드라인, name: headline, widget: string }
+          - { label: 요약, name: summary, widget: text }
+          - { label: 위치, name: location, widget: string, required: false }
+          - { label: 이메일, name: email, widget: string, required: false }
+          - label: 링크
+            name: links
+            widget: list
+            fields:
+              - { label: 라벨, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - { label: 집중 분야, name: focus, widget: list, field: { label: 항목, name: item, widget: string } }
+
+  - name: projects
+    label: 프로젝트
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 설명, name: description, widget: text }
+      - { label: 공개일, name: publishedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 수정일, name: updatedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: 역할, name: role, widget: string }
+      - { label: 기술 스택, name: stack, widget: list, field: { label: 기술, name: item, widget: string } }
+      - label: 링크
+        name: links
+        widget: list
+        required: false
+        fields:
+          - { label: 라벨, name: label, widget: string }
+          - { label: URL, name: url, widget: string }
+      - { label: 대표 노출, name: featured, widget: boolean, default: false }
+      - { label: 상태, name: status, widget: select, options: [active, archived, research], default: active }
+      - { label: 본문, name: body, widget: markdown }
+
+  - name: research
+    label: 보안 리서치
+    folder: src/content/research
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 설명, name: description, widget: text }
+      - { label: 발행일, name: publishedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 수정일, name: updatedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: 태그, name: tags, widget: list, field: { label: 태그, name: tag, widget: string } }
+      - { label: 대표 노출, name: featured, widget: boolean, default: false }
+      - { label: 분야, name: area, widget: select, options: [web, system, ctf, malware, infra, etc], default: etc }
+      - { label: 난이도, name: difficulty, widget: select, options: [intro, intermediate, advanced], default: intermediate }
+      - { label: 본문, name: body, widget: markdown }
+
+  - name: posts
+    label: 기존 글 아카이브
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 설명, name: description, widget: text }
+      - { label: 발행일, name: publishedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 수정일, name: updatedAt, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: 태그, name: tags, widget: list, field: { label: 태그, name: tag, widget: string } }
+      - { label: 대표 노출, name: featured, widget: boolean, default: false }
+      - { label: 원문 URL, name: originalUrl, widget: string, required: false }
+      - { label: 본문, name: body, widget: markdown }
+
+  - name: career
+    label: 이력
+    folder: src/content/career
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    fields:
+      - { label: 조직, name: organization, widget: string }
+      - { label: 역할, name: role, widget: string }
+      - { label: 시작일, name: startDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 종료일, name: endDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: 현재 진행, name: current, widget: boolean, default: false }
+      - { label: 주요 내용, name: highlights, widget: list, field: { label: 내용, name: item, widget: string } }
+      - { label: 본문, name: body, widget: markdown }

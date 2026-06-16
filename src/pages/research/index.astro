@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import { sortByDateDesc, uniqueTags } from '../../lib/content';
+
+const research = sortByDateDesc(await getCollection('research'));
+const tags = uniqueTags(research);
+---
+<BaseLayout title="Research" description="hubeen.kr 보안 리서치 기록">
+  <PageHero eyebrow="Security lab" title="보안 리서치" description="웹 보안, CTF, 분석 노트를 깊이와 재현 가능성을 기준으로 정리합니다." />
+  <section class="list-section">
+    <ul class="tags large-tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="grid" style="margin-top: 24px;">
+      {research.map((item) => (
+        <ContentCard href={`/research/${item.id}/`} title={item.data.title} description={item.data.description} date={item.data.publishedAt} tags={item.data.tags} meta={`${item.data.area} · ${item.data.difficulty}`} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
