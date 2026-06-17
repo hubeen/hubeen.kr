@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import { sortByDateDesc, uniqueTags } from '../../lib/content';
+
+const projects = sortByDateDesc(await getCollection('projects'));
+const tags = uniqueTags(projects.map((project) => ({ data: { tags: project.data.stack } })));
+---
+<BaseLayout title="Projects" description="hubeen.kr 프로젝트 포트폴리오">
+  <PageHero eyebrow="Projects" title="프로젝트 포트폴리오" description="역할, 기술 스택, 링크, 설계 의도를 함께 기록해 결과물을 빠르게 파악할 수 있게 구성했습니다." />
+  <section class="list-section">
+    <ul class="tags large-tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="grid" style="margin-top: 24px;">
+      {projects.map((project) => (
+        <ContentCard href={`/projects/${project.id}/`} title={project.data.title} description={project.data.description} date={project.data.publishedAt} tags={project.data.stack} meta={project.data.role} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

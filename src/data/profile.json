@@ -1,0 +1,13 @@
+{
+  "name": "문승현",
+  "handle": "hubeen",
+  "headline": "보안 리서치와 제품 개발 사이를 연결하는 개발자",
+  "summary": "취약점 분석, 웹 보안, 자동화, 개발 경험을 프로젝트와 리서치 기록으로 정리합니다.",
+  "location": "Korea",
+  "email": "contact@hubeen.kr",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/hubeen" },
+    { "label": "Blog", "url": "https://blog.hubeen.kr" }
+  ],
+  "focus": ["Web Security", "CTF", "Automation", "Backend", "Research Notes"]
+}

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import { sortByDateDesc, uniqueTags } from '../../lib/content';
+
+const posts = sortByDateDesc(await getCollection('posts'));
+const tags = uniqueTags(posts);
+---
+<BaseLayout title="Archive" description="기존 블로그 전체 이관 아카이브">
+  <PageHero eyebrow="Archive" title="기존 글 아카이브" description="RSS와 공개 페이지에서 이관한 기존 글을 원본 URL과 함께 보존합니다." />
+  <section class="list-section">
+    <ul class="tags large-tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="grid" style="margin-top: 24px;">
+      {posts.map((post) => (
+        <ContentCard href={`/archive/${post.id}/`} title={post.data.title} description={post.data.description} date={post.data.publishedAt} tags={post.data.tags} meta={post.data.originalUrl ? 'imported' : 'native'} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

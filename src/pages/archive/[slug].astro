@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatKoreanDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="article">
+    <header class="article-header">
+      <p class="eyebrow">Archive</p>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+      <div class="card-meta"><time datetime={post.data.publishedAt.toISOString()}>{formatKoreanDate(post.data.publishedAt)}</time></div>
+      <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+      {post.data.originalUrl && <div class="cta-row"><a class="button secondary" href={post.data.originalUrl} target="_blank" rel="noreferrer">원문 보기</a></div>}
+    </header>
+    <div class="article-body"><Content /></div>
+  </article>
+</BaseLayout>
