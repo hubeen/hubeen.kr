@@ -1,0 +1,22 @@
+# Sensitive or machine-local files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.sql
+*.sqlite*
+*.db
+*.log
+nohup.out
+log1
+typescript
+initial_messages.json
+
+# Generated dependencies and metadata
+node_modules/
+.DS_Store

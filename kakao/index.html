@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>기프티콘 낚시 사이트</title>
+    <meta charset="utf-8" />
+    <script src="./kakao.js"></script>
+</head>
+
+<body>
+    <script>
+        // 카카오톡 로그인과 카카오톡 이미지 메세지 전송하는 코드
+        Kakao.init('1dc6174fcf9081f5a646eee1c3f4a3b6');
+        Kakao.Auth.login({
+            success: function(response) {
+                Kakao.API.request({
+                    url: '/v2/user/me',
+                    success: function(response) {
+                        let nickname = response['properties']['nickname'];
+                        Kakao.Link.sendCustom({
+                            templateId: 39160,
+                            templateArgs: {
+                                'title': nickname + '님이 선물과 메세지를 보냈습니다.',
+                                'desc': '자세한 내용은 선물함에서 확인해주세요.',
+                                'img_url': 'http://hubeen.kr/kakao/imgs/bbq.png',
+                                'heigth': '200',
+                                'width': '700',
+                                'btn_url': '/kakao/fake.html'
+                            }
+                        });
+                    },
+                    fail: function(error) {
+                        console.log(error);
+                    }
+                });
+            },
+            fail: function(error) {
+                console.log(error);
+            },
+        });
+    </script>
+</body>
+
+</html>
